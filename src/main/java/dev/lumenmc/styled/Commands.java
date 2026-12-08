@@ -87,7 +87,7 @@ public final class Commands {
         ServerPlayer p = src.getPlayerOrException();
         Component nick = Nicks.nickComponent(p);
         if (nick == null) ok(src, "lumenstyled.nick.none");
-        else src.sendSuccess(() -> Component.literal(Lang.tr(lang(src), "lumenstyled.nick.current", "")).copy().append(nick), false);
+        else src.sendSuccess(() -> Lang.trWith(lang(src), "lumenstyled.nick.current", nick), false);
         return 1;
     }
 
@@ -98,9 +98,9 @@ public final class Commands {
         if (!r.ok()) return r.arg() == null ? fail(src, r.errorKey()) : fail(src, r.errorKey(), r.arg());
         Component shown = Nicks.nickComponent(target);
         if (admin) {
-            src.sendSuccess(() -> Component.literal(Lang.tr(lang(src), "lumenstyled.nick.admin_set", target.getGameProfile().name(), "")).copy().append(shown), true);
+            src.sendSuccess(() -> Lang.trWith(lang(src), "lumenstyled.nick.admin_set", shown, target.getGameProfile().name()), true);
         } else {
-            src.sendSuccess(() -> Component.literal(Lang.tr(lang(src), "lumenstyled.nick.set", "")).copy().append(shown), false);
+            src.sendSuccess(() -> Lang.trWith(lang(src), "lumenstyled.nick.set", shown), false);
         }
         return 1;
     }
@@ -114,7 +114,7 @@ public final class Commands {
 
     private static int reload(CommandSourceStack src) {
         MinecraftServer server = src.getServer();
-        Config.reload();
+        if (!Config.reload()) return fail(src, "lumenstyled.reload_failed");
         Sidebar.invalidate(server);
         Tab.invalidate();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) server.getCommands().sendCommands(p);

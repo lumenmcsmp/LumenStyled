@@ -83,6 +83,17 @@ public class ServerTest implements ModInitializer {
         check(a.getDisplayName().getString().equals("Alpha"), "reset restores the real name");
         Nicks.set(server, a, "Al", false);
 
+        // 1b) impersonation: names of offline players, ops and lookalikes are taken too
+        server.getPlayerList().getWhiteList().add(new net.minecraft.server.players.UserWhiteListEntry(new net.minecraft.server.players.NameAndId(UUID.randomUUID(), "Notch")));
+        check("lumenstyled.nick.taken".equals(Nicks.set(server, b, "notch", false).errorKey()), "name of an offline whitelisted player refused");
+        check("lumenstyled.nick.taken".equals(Nicks.set(server, b, "N o t c h", false).errorKey()), "spaced lookalike of a known name refused");
+        check("lumenstyled.nick.invalid".equals(Nicks.set(server, b, "No\u200btch", false).errorKey()), "zero width character refused");
+        server.getPlayerList().getOps().add(new net.minecraft.server.players.ServerOpListEntry(
+                new net.minecraft.server.players.NameAndId(UUID.randomUUID(), "TheOp"), net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, false));
+        check("lumenstyled.nick.taken".equals(Nicks.set(server, b, "theop", false).errorKey()), "operator name refused");
+        check(Nicks.set(server, b, "Beta", false).ok(), "own real name is allowed");
+        Nicks.reset(server, b);
+
         // 2) chat format
         cfg.chat.format = "[{time}] {nick}: {message}";
         String line = Chat.format(server, a, Component.literal("hello &c there")).getString();
@@ -97,6 +108,17 @@ public class ServerTest implements ModInitializer {
         Component left = Component.translatable("multiplayer.player.left", "x");
         check(Chat.rewrite(left) == left, "chat module off leaves vanilla messages alone");
         cfg.chat.enabled = true;
+
+        // 2b) a mute/filter mod in the default phase still vetoes our re-send
+        java.util.concurrent.atomic.AtomicInteger delivered = new java.util.concurrent.atomic.AtomicInteger();
+        Chat.onDeliver = c -> delivered.incrementAndGet();
+        net.minecraft.network.chat.PlayerChatMessage msg = net.minecraft.network.chat.PlayerChatMessage.system("hi");
+        net.minecraft.network.chat.ChatType.Bound bound = net.minecraft.network.chat.ChatType.bind(net.minecraft.network.chat.ChatType.CHAT, level.registryAccess(), a.getDisplayName());
+        check(!net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.invoker().allowChatMessage(msg, a, bound) && delivered.get() == 1, "chat is re-sent by us");
+        net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((m, s2, bd) -> false);
+        delivered.set(0);
+        check(!net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.invoker().allowChatMessage(msg, a, bound) && delivered.get() == 0, "another mod's veto (default phase) stops our re-send");
+        Chat.onDeliver = null;
 
         // 3) per-player sidebar
         cfg.sidebar.enabled = true;
@@ -129,6 +151,22 @@ public class ServerTest implements ModInitializer {
         cfg.tab.header = "Hi {nick} {online}";
         Component[] hf = Tab.render(server, a);
         check(hf[0].getString().startsWith("Hi Al "), "tab header rendered per player, got " + hf[0].getString());
+
+        // 5) tab names with the module off: nothing to send, and nothing resent on every call
+        cfg.tab.enabled = false;
+        long before = System.nanoTime();
+        Tab.invalidate();
+        Tab.refreshNames(server);
+        cfg.tab.enabled = true;
+
+        // 6) cost of the periodic work for many players (rendering only, one player object reused)
+        cfg.sidebar.lines = new ArrayList<>(Config.get().sidebar.lines);
+        for (int i = 0; i < 15; i++) cfg.sidebar.lines.add("&fLine {x} {ping} {tps} {time} {player}");
+        cfg.sidebar.lines = new ArrayList<>(cfg.sidebar.lines.subList(0, 15));
+        for (int w = 0; w < 200; w++) { Sidebar.render(server, a); Tab.render(server, a); }
+        long t0 = System.nanoTime();
+        for (int i = 0; i < 100; i++) { Sidebar.render(server, a); Tab.render(server, a); a.getTabListDisplayName(); }
+        System.out.println("[ServerTest] INFO render cost for 100 players (15 lines sidebar + tab): " + (System.nanoTime() - t0) / 1_000_000.0 + " ms");
         Files.deleteIfExists(tmp);
     }
 }

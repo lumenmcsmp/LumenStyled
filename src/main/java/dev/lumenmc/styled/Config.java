@@ -7,6 +7,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,11 +34,11 @@ public final class Config {
 
     public static final class Chat {
         public boolean enabled = true;
-        /** Placeholders: {player} (display name with hover), {name} (real name), {nick}, {time}, {date}, {message}. */
+        /** Placeholders: {player} (display name with hover), {name} (real name), {nick}, {time}, {date}, {message}, plus the ones in the README. */
         public String format = "&8[{time}] &r{player}&8: &f{message}";
         /** Let players use &-color codes in what they type. */
         public boolean playerColors = false;
-        /** Join / leave / death texts. Empty = leave the vanilla message alone. {player}, {name}, {nick}; death also has {message} (the vanilla text). */
+        /** Join / leave / death texts. Empty = leave the vanilla message alone. {player}, {time}, {date}; death also has {message} (the vanilla text). */
         public String join = "&8[&a+&8] &7{player}";
         public String leave = "&8[&c-&8] &7{player}";
         public String death = "&8[&c†&8] &7{message}";
@@ -97,10 +98,18 @@ public final class Config {
         return c;
     }
 
-    /** Re-reads the file (also used by /lumenstyled reload). */
-    public static Config reload() {
-        instance = load(path());
-        return instance;
+    /** Re-reads the file (also used by /lumenstyled reload). A broken file keeps the current settings and returns false. */
+    public static boolean reload() {
+        Path file = path();
+        try {
+            Config c = parse(file);
+            c.save(file);
+            instance = c;
+            return true;
+        } catch (Exception e) {
+            System.err.println("[LumenStyled] reload failed, keeping the current settings: " + e);
+            return false;
+        }
     }
 
     /** Test hook. */
@@ -112,17 +121,37 @@ public final class Config {
         return FabricLoader.getInstance().getConfigDir().resolve("lumenstyled.json");
     }
 
-    static Config load(Path file) {
-        Config c = null;
-        try {
-            if (Files.exists(file)) c = GSON.fromJson(Files.readString(file), Config.class);
-        } catch (Exception e) {
-            System.err.println("[LumenStyled] bad config, using defaults: " + e);
-        }
+    /** Reads and sanitizes the file; a missing file gives the defaults, a file that cannot be parsed throws. */
+    static Config parse(Path file) throws Exception {
+        Config c = Files.exists(file) ? GSON.fromJson(Files.readString(file), Config.class) : null;
         if (c == null) c = new Config();
         c.sanitize();
-        c.save(file);
         return c;
+    }
+
+    /** At startup: a broken file is copied to .broken and left alone (never overwritten); the defaults are used for this run. */
+    static Config load(Path file) {
+        try {
+            Config c = parse(file);
+            c.save(file);
+            return c;
+        } catch (Exception e) {
+            System.err.println("[LumenStyled] bad config " + file.getFileName() + ", using defaults this run (the file is left as it is): " + e);
+            backupBroken(file);
+            Config c = new Config();
+            c.sanitize();
+            return c;
+        }
+    }
+
+    /** Copies an unreadable file next to itself as NAME.broken so nothing the user wrote is ever lost. */
+    static void backupBroken(Path file) {
+        try {
+            Path copy = file.resolveSibling(file.getFileName() + ".broken");
+            if (Files.exists(file)) Files.copy(file, copy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (Exception e) {
+            System.err.println("[LumenStyled] could not back up " + file.getFileName() + ": " + e);
+        }
     }
 
     static Config fromJson(String json) {
@@ -174,7 +203,7 @@ public final class Config {
 
     private static boolean validPattern(String p) {
         try {
-            DateTimeFormatter.ofPattern(p);
+            DateTimeFormatter.ofPattern(p).format(ZonedDateTime.now());
             return true;
         } catch (Exception e) {
             return false;

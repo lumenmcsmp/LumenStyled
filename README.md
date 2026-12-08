@@ -54,6 +54,10 @@ Nicknames and each player's sidebar choice live in `config/lumenstyled-data.json
 ## Notes
 - Chat messages are re-sent by the server as system messages (the only way to restyle them for vanilla clients), so they are not signed chat reports. If another mod owns chat, set `chat.enabled` to false.
 - The sidebar is a private objective sent only in packets; the server scoreboard is not touched. Another sidebar (a datapack objective in the sidebar slot) can replace it until the next update.
+- Because chat goes out as system messages, players' own client-side block list and chat reports do not apply to it. If you need reports (`enforce-secure-profile`), turn `chat.enabled` off. A mute or filter mod keeps working: our re-send runs after the other mods' checks.
+- Nicknames must differ from every saved nickname, online and operator names, the whitelist and the server's `usercache.json` (spaces, case and lookalike forms ignored). A nickname replaces the whole name, so a team prefix or suffix is not shown for that player.
+- Bots hidden by LumenBotVanish stay hidden: this mod only sends display-name updates, which never change who is listed. `{online}` still counts them.
+- A broken `lumenstyled.json` is copied to `lumenstyled.json.broken` and never overwritten; `/lumenstyled reload` keeps the old settings if the file is invalid.
 - `/nick` is registered at startup; `nick.enabled` changes the command only after a restart (nicknames themselves switch on reload).
 
 ## Build

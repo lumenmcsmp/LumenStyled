@@ -58,4 +58,35 @@ class DataConfigTest {
         assertEquals(20.0, Placeholders.tps(12.0));
         assertEquals(10.0, Placeholders.tps(100.0), 0.001);
     }
+
+    @Test
+    void brokenDataFileIsKeptAsACopy(@TempDir Path dir) throws Exception {
+        Path f = dir.resolve("data.json");
+        Files.writeString(f, "{not json");
+        Data d = Data.open(f);
+        d.setNick(UUID.randomUUID(), "x");
+        assertEquals("{not json", Files.readString(dir.resolve("data.json.broken")));
+    }
+
+    @Test
+    void badEntriesInTheDataFileAreSkippedNotFatal(@TempDir Path dir) throws Exception {
+        UUID ok = UUID.randomUUID();
+        Path f = dir.resolve("data.json");
+        Files.writeString(f, "{\"nicks\":{\"not-a-uuid\":\"x\",\"" + ok + "\":\"Fine\",\"" + UUID.randomUUID() + "\":null},"
+                + "\"sidebar\":{\"" + ok + "\":null}}");
+        Data d = Data.open(f);
+        assertEquals(1, d.allNicks().size());
+        assertTrue(d.sidebarOn(ok, true));
+    }
+
+    @Test
+    void brokenConfigIsNeverOverwritten(@TempDir Path dir) throws Exception {
+        Path f = dir.resolve("lumenstyled.json");
+        Files.writeString(f, "{\"chat\": {\"format\": \"my precious format\",");
+        Config c = Config.load(f);
+        assertTrue(c.chat.enabled);
+        assertEquals("{\"chat\": {\"format\": \"my precious format\",", Files.readString(f));
+        assertTrue(Files.exists(dir.resolve("lumenstyled.json.broken")));
+        assertThrows(Exception.class, () -> Config.parse(f));
+    }
 }

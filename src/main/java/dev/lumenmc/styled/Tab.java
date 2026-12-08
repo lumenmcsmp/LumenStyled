@@ -62,7 +62,7 @@ public final class Tab {
         List<ServerPlayer> changed = new ArrayList<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Component now = p.getTabListDisplayName();
-            if (!NAMES.containsKey(p.getUUID()) || !Objects.equals(NAMES.get(p.getUUID()), now)) {
+            if (!Objects.equals(NAMES.get(p.getUUID()), now)) {
                 if (now == null) NAMES.remove(p.getUUID());
                 else NAMES.put(p.getUUID(), now);
                 changed.add(p);

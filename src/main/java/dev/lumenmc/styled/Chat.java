@@ -15,16 +15,28 @@ import net.minecraft.server.level.ServerPlayer;
 public final class Chat {
     private Chat() {}
 
-    /** ServerMessageEvents.ALLOW_CHAT_MESSAGE: false = we sent it ourselves. */
+    /** Phase that runs after every other mod's ALLOW_CHAT_MESSAGE listener, so a mute or filter mod can still veto the message first. */
+    public static final net.minecraft.resources.Identifier LATE = net.minecraft.resources.Identifier.fromNamespaceAndPath("lumenstyled", "late");
+
+    /** Test hook: sees every message we deliver. */
+    public static java.util.function.Consumer<Component> onDeliver;
+
+    /** ServerMessageEvents.ALLOW_CHAT_MESSAGE: false = we sent it ourselves. Any failure here falls back to the vanilla message. */
     public static boolean allow(PlayerChatMessage message, ServerPlayer sender, ChatType.Bound params) {
         Config cfg = Config.get();
         if (!cfg.chat.enabled) return true;
-        Component content = cfg.chat.playerColors ? Text.render(message.decoratedContent().getString(), null) : message.decoratedContent();
-        Component out = format(sender.level().getServer(), sender, content);
-        MinecraftServer server = sender.level().getServer();
-        server.sendSystemMessage(out);
-        for (ServerPlayer p : server.getPlayerList().getPlayers()) p.sendSystemMessage(out, false);
-        return false;
+        try {
+            Component content = cfg.chat.playerColors ? Text.render(message.decoratedContent().getString(), null) : message.decoratedContent();
+            MinecraftServer server = sender.level().getServer();
+            Component out = format(server, sender, content);
+            if (onDeliver != null) onDeliver.accept(out);
+            server.sendSystemMessage(out);
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) p.sendSystemMessage(out, false);
+            return false;
+        } catch (RuntimeException e) {
+            System.err.println("[LumenStyled] could not format a chat message, sending it as vanilla: " + e);
+            return true;
+        }
     }
 
     public static MutableComponent format(MinecraftServer server, ServerPlayer sender, Component message) {
@@ -42,6 +54,15 @@ public final class Chat {
         else if (key.startsWith("death.")) template = cfg.chat.death;
         else return vanilla;
         if (template.isEmpty()) return vanilla;
+        try {
+            return rewriteWith(template, vanilla, tc);
+        } catch (RuntimeException e) {
+            System.err.println("[LumenStyled] could not format a system message, keeping the vanilla one: " + e);
+            return vanilla;
+        }
+    }
+
+    private static Component rewriteWith(String template, Component vanilla, TranslatableContents tc) {
         Object[] args = tc.getArgs();
         Component first = args.length > 0 ? asComponent(args[0]) : Component.empty();
         return Text.render(template, name -> switch (name) {

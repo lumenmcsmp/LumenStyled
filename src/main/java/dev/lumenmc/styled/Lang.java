@@ -31,6 +31,20 @@ public final class Lang {
         return args.length == 0 ? text : String.format(Locale.ROOT, text, args);
     }
 
+    private static final String MARK = "\u0000";
+
+    /** Like tr, but %1$s is a Component (a colored nickname): it lands exactly where the language puts it. The other arguments are %2$s... */
+    public static net.minecraft.network.chat.MutableComponent trWith(String clientLanguage, String key, net.minecraft.network.chat.Component inner, Object... rest) {
+        Object[] args = new Object[rest.length + 1];
+        args[0] = MARK;
+        System.arraycopy(rest, 0, args, 1, rest.length);
+        String text = tr(clientLanguage, key, args);
+        int at = text.indexOf(MARK);
+        if (at < 0) return net.minecraft.network.chat.Component.literal(text).append(inner);
+        return net.minecraft.network.chat.Component.literal(text.substring(0, at)).append(inner)
+                .append(net.minecraft.network.chat.Component.literal(text.substring(at + MARK.length())));
+    }
+
     static synchronized Map<String, String> load(String file) {
         return FILES.computeIfAbsent(file, f -> {
             Map<String, String> out = new HashMap<>();

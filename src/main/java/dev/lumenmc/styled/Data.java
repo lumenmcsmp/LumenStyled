@@ -48,14 +48,28 @@ public final class Data {
             if (Files.exists(file)) {
                 Raw raw = GSON.fromJson(Files.readString(file), Raw.class);
                 if (raw != null) {
-                    if (raw.nicks != null) d.nicks = new LinkedHashMap<>(raw.nicks);
-                    if (raw.sidebar != null) d.sidebar = new LinkedHashMap<>(raw.sidebar);
+                    if (raw.nicks != null) raw.nicks.forEach((k, v) -> {
+                        if (validId(k) && v != null && !v.isBlank()) d.nicks.put(k, v);
+                    });
+                    if (raw.sidebar != null) raw.sidebar.forEach((k, v) -> {
+                        if (validId(k) && v != null) d.sidebar.put(k, v);
+                    });
                 }
             }
         } catch (Exception e) {
-            System.err.println("[LumenStyled] could not read " + file.getFileName() + ", starting empty: " + e);
+            System.err.println("[LumenStyled] could not read " + file.getFileName() + ", starting empty (a copy is kept as .broken): " + e);
+            Config.backupBroken(file);
         }
         return d;
+    }
+
+    private static boolean validId(String k) {
+        try {
+            UUID.fromString(k);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     private static final class Raw {

@@ -9,10 +9,11 @@
   "lumenstyled.nick.no_colors": "You can't use color codes in a nickname",
   "lumenstyled.nick.taken": "Somebody already uses that name",
   "lumenstyled.nick.disabled": "Nicknames are turned off",
-  "lumenstyled.nick.admin_set": "%1$s's nickname is now %2$s",
+  "lumenstyled.nick.admin_set": "%2$s's nickname is now %1$s",
   "lumenstyled.nick.admin_reset": "Removed the nickname of %1$s",
   "lumenstyled.sidebar.on": "Sidebar on",
   "lumenstyled.sidebar.off": "Sidebar off",
   "lumenstyled.sidebar.disabled": "The sidebar is turned off on this server",
-  "lumenstyled.reload": "LumenStyled reloaded"
+  "lumenstyled.reload": "LumenStyled reloaded",
+  "lumenstyled.reload_failed": "LumenStyled could not reload: config/lumenstyled.json is not valid JSON. Kept the previous settings"
 }
