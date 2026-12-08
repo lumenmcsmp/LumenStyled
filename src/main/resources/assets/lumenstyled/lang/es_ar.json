@@ -1,0 +1,18 @@
+{
+  "lumenstyled.nick.set": "Tu apodo ahora es %1$s",
+  "lumenstyled.nick.reset": "Apodo eliminado",
+  "lumenstyled.nick.none": "No tenés apodo. Usá /nick <texto>",
+  "lumenstyled.nick.current": "Tu apodo es %1$s. Usá /nick reset para sacarlo",
+  "lumenstyled.nick.too_long": "Ese apodo es muy largo (máximo %1$s caracteres)",
+  "lumenstyled.nick.too_short": "Ese apodo es muy corto (mínimo %1$s caracteres)",
+  "lumenstyled.nick.invalid": "Ese apodo tiene caracteres que no están permitidos",
+  "lumenstyled.nick.no_colors": "No podés usar códigos de color en un apodo",
+  "lumenstyled.nick.taken": "Alguien ya usa ese nombre",
+  "lumenstyled.nick.disabled": "Los apodos están desactivados",
+  "lumenstyled.nick.admin_set": "El apodo de %1$s ahora es %2$s",
+  "lumenstyled.nick.admin_reset": "Se eliminó el apodo de %1$s",
+  "lumenstyled.sidebar.on": "Barra lateral activada",
+  "lumenstyled.sidebar.off": "Barra lateral desactivada",
+  "lumenstyled.sidebar.disabled": "La barra lateral está desactivada en este servidor",
+  "lumenstyled.reload": "LumenStyled recargado"
+}

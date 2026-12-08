@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "lumenstyled-gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.lumenmc.styled.gametest.ServerTest"]
+  },
+  "depends": {"lumenstyled": "*"}
+}

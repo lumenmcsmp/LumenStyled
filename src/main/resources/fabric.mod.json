@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "lumenstyled",
+  "version": "${version}",
+  "name": "LumenStyled",
+  "description": "One small server-side mod for styled chat, tab list, sidebar and nicknames. Vanilla clients see everything.\n\nReport issues to: https://github.com/lumenmcsmp/LumenStyled/issues",
+  "authors": [
+    "LumenMC"
+  ],
+  "contact": {
+    "homepage": "https://github.com/lumenmcsmp/LumenStyled",
+    "sources": "https://github.com/lumenmcsmp/LumenStyled",
+    "issues": "https://github.com/lumenmcsmp/LumenStyled/issues"
+  },
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.lumenmc.styled.LumenStyled"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "lumenstyled.mixins.json"
+  ],
+  "icon": "assets/lumenstyled/icon.png"
+}

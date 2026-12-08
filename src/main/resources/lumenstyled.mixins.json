@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.lumenmc.styled.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerMixin",
+    "ServerPlayerMixin",
+    "PlayerListMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

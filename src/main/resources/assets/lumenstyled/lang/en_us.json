@@ -1,0 +1,18 @@
+{
+  "lumenstyled.nick.set": "Your nickname is now %1$s",
+  "lumenstyled.nick.reset": "Nickname removed",
+  "lumenstyled.nick.none": "You have no nickname. Use /nick <text>",
+  "lumenstyled.nick.current": "Your nickname is %1$s. Use /nick reset to remove it",
+  "lumenstyled.nick.too_long": "That nickname is too long (max %1$s characters)",
+  "lumenstyled.nick.too_short": "That nickname is too short (min %1$s characters)",
+  "lumenstyled.nick.invalid": "That nickname has characters that are not allowed",
+  "lumenstyled.nick.no_colors": "You can't use color codes in a nickname",
+  "lumenstyled.nick.taken": "Somebody already uses that name",
+  "lumenstyled.nick.disabled": "Nicknames are turned off",
+  "lumenstyled.nick.admin_set": "%1$s's nickname is now %2$s",
+  "lumenstyled.nick.admin_reset": "Removed the nickname of %1$s",
+  "lumenstyled.sidebar.on": "Sidebar on",
+  "lumenstyled.sidebar.off": "Sidebar off",
+  "lumenstyled.sidebar.disabled": "The sidebar is turned off on this server",
+  "lumenstyled.reload": "LumenStyled reloaded"
+}
