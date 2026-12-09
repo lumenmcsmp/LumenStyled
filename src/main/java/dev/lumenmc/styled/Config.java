@@ -10,7 +10,9 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * config/lumenstyled.json. Every module has its own "enabled" switch so it can be turned off when another mod owns that feature.
@@ -26,6 +28,9 @@ public final class Config {
     public String timeFormat = "HH:mm";
     /** java.time pattern for {date}. */
     public String dateFormat = "dd/MM/yyyy";
+
+    /** Text for {dimension}, by dimension id path. A dimension that is not listed shows its id. */
+    public Map<String, String> dimensionNames = defaultDimensionNames();
 
     public Chat chat = new Chat();
     public Tab tab = new Tab();
@@ -47,8 +52,8 @@ public final class Config {
     public static final class Tab {
         public boolean enabled = true;
         /** Header and footer; \n for a new line. Placeholders as in the sidebar. */
-        public String header = "&6&lLumenMC\n&7{online}/{max} players";
-        public String footer = "&7TPS &f{tps}&8  |  &7MSPT &f{mspt}\n&7Your ping &f{ping} ms";
+        public String header = "&6&lLumenMC\n&7{online}/{max} jugadores";
+        public String footer = "&7TPS &f{tps}&8  |  &7MSPT &f{mspt}\n&7Tu ping &f{ping} ms";
         /** How each player's name looks in the list. Add {ping} here to show it next to every name. */
         public String nameFormat = "{nick}";
         /** Ticks between refreshes (20 = 1 s). */
@@ -64,12 +69,12 @@ public final class Config {
         public List<String> lines = new ArrayList<>(List.of(
                 "&7{date} {time}",
                 "",
-                "&fOnline: &a{online}/{max}",
+                "&fConectados: &a{online}/{max}",
                 "&fPing: &e{ping} ms",
                 "&fTPS: &a{tps}",
                 "",
                 "&fXYZ: &e{x} {y} {z}",
-                "&fWorld: &b{dimension}"));
+                "&fMundo: &b{dimension}"));
         public int updateTicks = 20;
     }
 
@@ -85,6 +90,14 @@ public final class Config {
         public int colorPermissionLevel = 2;
         /** No two players with the same nickname, and no nickname equal to another player's name. */
         public boolean unique = true;
+    }
+
+    private static Map<String, String> defaultDimensionNames() {
+        Map<String, String> m = new LinkedHashMap<>();
+        m.put("overworld", "Superficie");
+        m.put("the_nether", "Nether");
+        m.put("the_end", "End");
+        return m;
     }
 
     public static Config get() {
@@ -172,6 +185,8 @@ public final class Config {
         if (sidebar == null) sidebar = new Sidebar();
         if (nick == null) nick = new Nick();
         Config d = new Config();
+        if (dimensionNames == null) dimensionNames = defaultDimensionNames();
+        dimensionNames.values().removeIf(java.util.Objects::isNull);
         if (timeZone == null) timeZone = "";
         if (timeFormat == null || !validPattern(timeFormat)) timeFormat = d.timeFormat;
         if (dateFormat == null || !validPattern(dateFormat)) dateFormat = d.dateFormat;

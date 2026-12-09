@@ -42,6 +42,7 @@ In chat also `{message}`. In join, leave and death texts only `{player}`, `{time
 | Key | Default | Meaning |
 |---|---|---|
 | `timeZone`, `timeFormat`, `dateFormat` | server zone, `HH:mm`, `dd/MM/yyyy` | For `{time}` and `{date}` |
+| `dimensionNames` | Superficie, Nether, End | Text for `{dimension}`, by dimension id |
 | `chat.enabled`, `chat.format` | on | Message template. Chat is re-sent as a system message |
 | `chat.playerColors` | off | Let players type `&` codes |
 | `chat.join`, `chat.leave`, `chat.death` | set | Empty text keeps the vanilla message |

@@ -89,4 +89,16 @@ class DataConfigTest {
         assertTrue(Files.exists(dir.resolve("lumenstyled.json.broken")));
         assertThrows(Exception.class, () -> Config.parse(f));
     }
+
+    @org.junit.jupiter.api.Test
+    void dimensionNamesAreSpanishByDefaultAndConfigurable() {
+        Config d = Config.fromJson("{}");
+        assertEquals("Superficie", Placeholders.dimensionName(d, "overworld"));
+        assertEquals("End", Placeholders.dimensionName(d, "the_end"));
+        assertEquals("mi_dim", Placeholders.dimensionName(d, "mi_dim"));
+        Config c = Config.fromJson("{\"dimensionNames\":{\"overworld\":\"Arriba\",\"the_end\":null}}");
+        assertEquals("Arriba", Placeholders.dimensionName(c, "overworld"));
+        assertEquals("the_end", Placeholders.dimensionName(c, "the_end"));
+        assertTrue(d.tab.header.contains("jugadores") && d.tab.footer.contains("Tu ping"));
+    }
 }

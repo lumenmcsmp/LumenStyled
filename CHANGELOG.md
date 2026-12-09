@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+- `{dimension}` names are configurable (`dimensionNames`) and default to Spanish (Superficie, Nether, End).
+- Default tab and sidebar texts are in Spanish. Existing config files keep their own texts.
+
 ## 0.1.1
 Bug pass.
 - Nicknames: refuse invisible and lookalike characters (zero width, right-to-left override, no-break space); uniqueness now ignores case, spaces and fullwidth forms, and also covers operators, whitelisted players and every name in `usercache.json` (offline players too), so nobody can wear "Notch" or an op's name. The cache is read from the file, never through the Mojang lookup.

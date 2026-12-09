@@ -47,7 +47,7 @@ public final class Placeholders {
             case "z":
                 return num(p.getBlockZ());
             case "dimension":
-                return Component.literal(dimensionName(p.level().dimension().identifier().getPath()));
+                return Component.literal(dimensionName(cfg, p.level().dimension().identifier().getPath()));
             case "ping":
                 return num(p.connection == null ? 0 : p.connection.latency());
             case "tps":
@@ -84,12 +84,7 @@ public final class Placeholders {
         return mspt <= 50.0 ? 20.0 : 1000.0 / mspt;
     }
 
-    static String dimensionName(String path) {
-        return switch (path) {
-            case "overworld" -> "Overworld";
-            case "the_nether" -> "Nether";
-            case "the_end" -> "End";
-            default -> path;
-        };
+    static String dimensionName(Config cfg, String path) {
+        return cfg.dimensionNames.getOrDefault(path, path);
     }
 }
