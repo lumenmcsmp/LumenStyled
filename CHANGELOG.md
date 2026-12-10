@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 - New placeholders `{biome}`, `{clock}` (in-game time), `{daytime}` and `{weather}` for the sidebar, tab and chat. The default sidebar of a new config shows biome, in-game time and weather; an existing config keeps its own lines (add them to `sidebar.lines`).
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
 
