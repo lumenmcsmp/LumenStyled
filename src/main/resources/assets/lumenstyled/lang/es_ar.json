@@ -15,5 +15,12 @@
   "lumenstyled.sidebar.off": "Barra lateral desactivada",
   "lumenstyled.sidebar.disabled": "La barra lateral está desactivada en este servidor",
   "lumenstyled.reload": "LumenStyled recargado",
-  "lumenstyled.reload_failed": "LumenStyled no pudo recargar: config/lumenstyled.json no es un JSON válido. Quedó la configuración anterior"
+  "lumenstyled.reload_failed": "LumenStyled no pudo recargar: config/lumenstyled.json no es un JSON válido. Quedó la configuración anterior",
+  "placeholder.daytime.dawn": "Amanecer",
+  "placeholder.daytime.day": "Día",
+  "placeholder.daytime.dusk": "Atardecer",
+  "placeholder.daytime.night": "Noche",
+  "placeholder.weather.clear": "Despejado",
+  "placeholder.weather.rain": "Lluvia",
+  "placeholder.weather.thunder": "Tormenta"
 }

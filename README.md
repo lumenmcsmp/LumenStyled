@@ -33,7 +33,7 @@ Deliberately simple: `&` codes and `{placeholders}`.
 - A color code clears the formats before it, like the game used to do.
 
 ## Placeholders
-`{player}` display name (with nickname, hover, team color), `{name}` real name, `{nick}` nickname or name, `{online}`, `{max}`, `{time}`, `{date}`, `{x}` `{y}` `{z}`, `{dimension}`, `{ping}`, `{tps}`, `{mspt}`, `{health}`.
+`{player}` display name (with nickname, hover, team color), `{name}` real name, `{nick}` nickname or name, `{online}`, `{max}`, `{time}`, `{date}`, `{x}` `{y}` `{z}`, `{dimension}`, `{ping}`, `{tps}`, `{mspt}`, `{health}`, `{biome}` (vanilla name in the player's language), `{clock}` in-game time HH:MM, `{daytime}` dawn/day/dusk/night, `{weather}`.
 In chat also `{message}`. In join, leave and death texts only `{player}`, `{time}`, `{date}`, and `{message}` (the vanilla death text) are available.
 
 ## Config

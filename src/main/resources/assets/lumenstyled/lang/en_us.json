@@ -15,5 +15,12 @@
   "lumenstyled.sidebar.off": "Sidebar off",
   "lumenstyled.sidebar.disabled": "The sidebar is turned off on this server",
   "lumenstyled.reload": "LumenStyled reloaded",
-  "lumenstyled.reload_failed": "LumenStyled could not reload: config/lumenstyled.json is not valid JSON. Kept the previous settings"
+  "lumenstyled.reload_failed": "LumenStyled could not reload: config/lumenstyled.json is not valid JSON. Kept the previous settings",
+  "placeholder.daytime.dawn": "Dawn",
+  "placeholder.daytime.day": "Day",
+  "placeholder.daytime.dusk": "Dusk",
+  "placeholder.daytime.night": "Night",
+  "placeholder.weather.clear": "Clear",
+  "placeholder.weather.rain": "Rain",
+  "placeholder.weather.thunder": "Storm"
 }

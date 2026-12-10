@@ -12,7 +12,7 @@ import java.util.function.Function;
 
 /**
  * Placeholders for tab, sidebar and chat. {player} {name} {nick} {online} {max} {time} {date} {x} {y} {z} {dimension} {ping} {tps} {mspt}
- * {health}. Unknown names stay as written.
+ * {health} {biome} {clock} (in-game time) {daytime} (dawn/day/dusk/night) {weather}. Unknown names stay as written.
  */
 public final class Placeholders {
     private Placeholders() {}
@@ -54,11 +54,42 @@ public final class Placeholders {
                 return Component.literal(String.format(Locale.ROOT, "%.1f", tps(msptOf(server))));
             case "mspt":
                 return Component.literal(String.format(Locale.ROOT, "%.1f", msptOf(server)));
+            case "biome": {
+                var key = p.level().getBiome(p.blockPosition()).unwrapKey();
+                if (key.isEmpty()) return Component.literal("?");
+                var id = key.get().identifier();
+                return Component.translatable("biome." + id.getNamespace() + "." + id.getPath());
+            }
+            case "clock":
+                return Component.literal(clock(p.level().getOverworldClockTime()));
+            case "daytime":
+                return Component.literal(Lang.tr(p.clientInformation().language(), "placeholder.daytime." + daypart(p.level().getOverworldClockTime())));
+            case "weather": {
+                var level = p.level();
+                String w = level.isThundering() ? "thunder" : level.isRaining() ? "rain" : "clear";
+                return Component.literal(Lang.tr(p.clientInformation().language(), "placeholder.weather." + w));
+            }
             case "health":
                 return Component.literal(String.format(Locale.ROOT, "%.0f", p.getHealth()));
             default:
                 return null;
         }
+    }
+
+    /** In-game clock as HH:MM: tick 0 of the day is 06:00, 6000 is noon, 18000 is midnight. */
+    public static String clock(long dayTime) {
+        long t = Math.floorMod(dayTime, 24000L);
+        long minutes = (t * 60 / 1000 + 6 * 60) % (24 * 60);
+        return String.format(Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60);
+    }
+
+    /** dawn, day, dusk or night for a day time (the usual sleep/mob rules: night is 13000..23000). */
+    public static String daypart(long dayTime) {
+        long t = Math.floorMod(dayTime, 24000L);
+        if (t < 1000 || t >= 23000) return "dawn";
+        if (t < 12000) return "day";
+        if (t < 13000) return "dusk";
+        return "night";
     }
 
     /** {time} or {date} without a server or a player. */
