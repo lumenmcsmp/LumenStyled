@@ -74,7 +74,10 @@ public final class Config {
                 "&fTPS: &a{tps}",
                 "",
                 "&fXYZ: &e{x} {y} {z}",
-                "&fMundo: &b{dimension}"));
+                "&fMundo: &b{dimension}",
+                "&fBioma: &a{biome}",
+                "&fHora: &e{clock} &7{daytime}",
+                "&fClima: &b{weather}"));
         public int updateTicks = 20;
     }
 
