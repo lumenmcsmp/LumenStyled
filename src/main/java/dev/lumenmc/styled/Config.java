@@ -62,7 +62,7 @@ public final class Config {
 
     public static final class Sidebar {
         public boolean enabled = true;
-        /** Shown to players who never ran /sidebar. */
+        /** Shown to players who never ran /lumensidebar. */
         public boolean defaultOn = true;
         public String title = "&6&lLumenMC";
         /** Up to 15 lines, top to bottom. Placeholders: see the README. */
@@ -79,12 +79,12 @@ public final class Config {
     }
 
     public static final class Nick {
-        /** Off = no /nick command, no nicknames anywhere. (The command only appears after a restart.) */
+        /** Off = no /lumennick command, no nicknames anywhere. (The command only appears after a restart.) */
         public boolean enabled = true;
         /** Visible characters, color codes not counted. */
         public int maxLength = 16;
         public int minLength = 2;
-        /** Operator level needed for /nick: 0 everybody, 1-4 vanilla levels, 5 nobody. */
+        /** Operator level needed for /lumennick: 0 everybody, 1-4 vanilla levels, 5 nobody. */
         public int permissionLevel = 0;
         /** Operator level needed to use &-colors in a nickname (5 = nobody). */
         public int colorPermissionLevel = 2;

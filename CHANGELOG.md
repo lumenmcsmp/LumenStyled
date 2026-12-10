@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
+
 ## 0.1.2
 - `{dimension}` names are configurable (`dimensionNames`) and default to Spanish (Superficie, Nether, End).
 - Default tab and sidebar texts are in Spanish. Existing config files keep their own texts.

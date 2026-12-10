@@ -10,7 +10,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 
-/** /nick, /sidebar and /lumenstyled (reload, nick). */
+/** /lumennick, /lumensidebar and /lumenstyled (reload, nick). */
 public final class Commands {
     private Commands() {}
 
@@ -39,7 +39,7 @@ public final class Commands {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        d.register(net.minecraft.commands.Commands.literal("nick")
+        d.register(net.minecraft.commands.Commands.literal("lumennick")
                 .requires(s -> Config.get().nick.enabled && hasLevel(s, Config.get().nick.permissionLevel))
                 .executes(ctx -> showNick(ctx.getSource()))
                 .then(net.minecraft.commands.Commands.literal("reset").executes(ctx -> {
@@ -55,7 +55,7 @@ public final class Commands {
                     return setNick(src, p, StringArgumentType.getString(ctx, "text"), false);
                 })));
 
-        d.register(net.minecraft.commands.Commands.literal("sidebar")
+        d.register(net.minecraft.commands.Commands.literal("lumensidebar")
                 .requires(s -> Config.get().sidebar.enabled)
                 .executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();

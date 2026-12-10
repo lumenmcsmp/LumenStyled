@@ -1,8 +1,8 @@
 {
   "lumenstyled.nick.set": "Your nickname is now %1$s",
   "lumenstyled.nick.reset": "Nickname removed",
-  "lumenstyled.nick.none": "You have no nickname. Use /nick <text>",
-  "lumenstyled.nick.current": "Your nickname is %1$s. Use /nick reset to remove it",
+  "lumenstyled.nick.none": "You have no nickname. Use /lumennick <text>",
+  "lumenstyled.nick.current": "Your nickname is %1$s. Use /lumennick reset to remove it",
   "lumenstyled.nick.too_long": "That nickname is too long (max %1$s characters)",
   "lumenstyled.nick.too_short": "That nickname is too short (min %1$s characters)",
   "lumenstyled.nick.invalid": "That nickname has characters that are not allowed",
