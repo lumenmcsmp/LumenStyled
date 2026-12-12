@@ -35,8 +35,8 @@ class LangTest {
     @Test
     void componentGoesWhereTheLanguagePutsIt() {
         var nick = net.minecraft.network.chat.Component.literal("Al");
-        assertEquals("Your nickname is Al. Use /lumennick reset to remove it", Lang.trWith("en_us", "lumenstyled.nick.current", nick).getString());
-        assertEquals("Tu apodo es Al. Usá /lumennick reset para sacarlo", Lang.trWith("es_ar", "lumenstyled.nick.current", nick).getString());
+        assertEquals("Your nickname is Al. Use /lumen nick reset to remove it", Lang.trWith("en_us", "lumenstyled.nick.current", nick).getString());
+        assertEquals("Tu apodo es Al. Usá /lumen nick reset para sacarlo", Lang.trWith("es_ar", "lumenstyled.nick.current", nick).getString());
         assertEquals("Bob's nickname is now Al", Lang.trWith("en_us", "lumenstyled.nick.admin_set", nick, "Bob").getString());
         assertEquals("El apodo de Bob ahora es Al", Lang.trWith("es_ar", "lumenstyled.nick.admin_set", nick, "Bob").getString());
     }

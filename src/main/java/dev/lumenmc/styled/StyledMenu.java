@@ -21,7 +21,7 @@ import net.minecraft.world.item.component.ItemLore;
 import java.util.List;
 
 /**
- * Vanilla chest window (no client mod needed) for /lumennick and /lumensidebar: change or remove your nickname, switch the sidebar.
+ * Vanilla chest window (no client mod needed) for /lumen nick and /lumen sidebar: change or remove your nickname, switch the sidebar.
  * Every click is cancelled and handled on the server.
  */
 public final class StyledMenu extends ChestMenu {
@@ -87,7 +87,7 @@ public final class StyledMenu extends ChestMenu {
                     // an item window cannot take text: close it and offer the command ready to type
                     owner.closeContainer();
                     owner.sendSystemMessage(Component.literal(t("lumenstyled.menu.nick_prompt")).withStyle(Style.EMPTY.withColor(0x55FF55)
-                            .withClickEvent(new ClickEvent.SuggestCommand("/lumennick "))));
+                            .withClickEvent(new ClickEvent.SuggestCommand("/lumen nick "))));
                     return;
                 }
                 case RESET -> {

@@ -10,7 +10,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 
-/** /lumennick, /lumensidebar and /lumenstyled (reload, nick). */
+/** /lumen nick, /lumen sidebar and /lumen style (reload, nick). */
 public final class Commands {
     private Commands() {}
 
@@ -39,7 +39,7 @@ public final class Commands {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        d.register(net.minecraft.commands.Commands.literal("lumennick")
+        d.register(net.minecraft.commands.Commands.literal("lumen").then(net.minecraft.commands.Commands.literal("nick")
                 .requires(s -> Config.get().nick.enabled && hasLevel(s, Config.get().nick.permissionLevel))
                 .executes(ctx -> StyledMenu.open(ctx.getSource().getPlayerOrException()))
                 .then(net.minecraft.commands.Commands.literal("show").executes(ctx -> showNick(ctx.getSource())))
@@ -54,9 +54,9 @@ public final class Commands {
                     CommandSourceStack src = ctx.getSource();
                     ServerPlayer p = src.getPlayerOrException();
                     return setNick(src, p, StringArgumentType.getString(ctx, "text"), false);
-                })));
+                }))));
 
-        d.register(net.minecraft.commands.Commands.literal("lumensidebar")
+        d.register(net.minecraft.commands.Commands.literal("lumen").then(net.minecraft.commands.Commands.literal("sidebar")
                 .requires(s -> Config.get().sidebar.enabled)
                 .executes(ctx -> StyledMenu.open(ctx.getSource().getPlayerOrException()))
                 .then(net.minecraft.commands.Commands.literal("toggle").executes(ctx -> {
@@ -64,9 +64,9 @@ public final class Commands {
                     return setSidebar(ctx.getSource(), p, !Sidebar.wanted(p));
                 }))
                 .then(net.minecraft.commands.Commands.literal("on").executes(ctx -> setSidebar(ctx.getSource(), ctx.getSource().getPlayerOrException(), true)))
-                .then(net.minecraft.commands.Commands.literal("off").executes(ctx -> setSidebar(ctx.getSource(), ctx.getSource().getPlayerOrException(), false))));
+                .then(net.minecraft.commands.Commands.literal("off").executes(ctx -> setSidebar(ctx.getSource(), ctx.getSource().getPlayerOrException(), false)))));
 
-        d.register(net.minecraft.commands.Commands.literal("lumenstyled")
+        d.register(net.minecraft.commands.Commands.literal("lumen").then(net.minecraft.commands.Commands.literal("style")
                 .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                 .then(net.minecraft.commands.Commands.literal("reload").executes(ctx -> reload(ctx.getSource())))
                 .then(net.minecraft.commands.Commands.literal("nick")
@@ -82,7 +82,7 @@ public final class Commands {
                                     CommandSourceStack src = ctx.getSource();
                                     ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
                                     return setNick(src, t, StringArgumentType.getString(ctx, "text"), true);
-                                })))));
+                                }))))));
     }
 
     private static int showNick(CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

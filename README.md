@@ -10,22 +10,22 @@ One small mod instead of four: styled chat, tab list, sidebar and nicknames. **S
 ## What it does
 - **Chat**: a template for every message (`{time}`, `{player}`, `{nick}`, `{message}`...), optional join, leave and death texts.
 - **Tab list**: header and footer per player, and the name shown in the list (nickname, optional ping).
-- **Sidebar**: lines with placeholders (online, time, your coordinates, ping, TPS...), different for each player. `/lumensidebar` turns it on or off for you.
-- **Nicknames**: `/lumennick <text>` and `/lumennick reset`. Saved by UUID, used in chat, tab, join, leave and death messages and the kill feed.
+- **Sidebar**: lines with placeholders (online, time, your coordinates, ping, TPS...), different for each player. `/lumen sidebar` turns it on or off for you.
+- **Nicknames**: `/lumen nick <text>` and `/lumen nick reset`. Saved by UUID, used in chat, tab, join, leave and death messages and the kill feed.
 
 Messages of the mod itself (command answers) are in English or Spanish depending on the player's game language (any `es_*` is Spanish). The texts in the config are shown as you write them.
 
 ## Commands
 | Command | Who | What |
 |---|---|---|
-| `/lumennick` | `nick.permissionLevel` (default everybody) | Open the menu (change or remove your nickname, switch the sidebar) |
-| `/lumennick show` | same | Show your nickname |
-| `/lumennick <text>` | same | Set it (colors need `colorPermissionLevel`, default level 2) |
-| `/lumennick reset` | same | Remove it |
-| `/lumensidebar` | everybody | Open the menu |
-| `/lumensidebar [toggle\|on\|off]` | everybody | Switch your sidebar |
-| `/lumenstyled reload` | level 2 | Re-read `config/lumenstyled.json` |
-| `/lumenstyled nick <player> <text\|reset>` | level 2 | Set or remove somebody's nickname (colors allowed) |
+| `/lumen nick` | `nick.permissionLevel` (default everybody) | Open the menu (change or remove your nickname, switch the sidebar) |
+| `/lumen nick show` | same | Show your nickname |
+| `/lumen nick <text>` | same | Set it (colors need `colorPermissionLevel`, default level 2) |
+| `/lumen nick reset` | same | Remove it |
+| `/lumen sidebar` | everybody | Open the menu |
+| `/lumen sidebar [toggle\|on\|off]` | everybody | Switch your sidebar |
+| `/lumen style reload` | level 2 | Re-read `config/lumenstyled.json` |
+| `/lumen style nick <player> <text\|reset>` | level 2 | Set or remove somebody's nickname (colors allowed) |
 
 ## Text format
 Deliberately simple: `&` codes and `{placeholders}`.
@@ -60,8 +60,8 @@ Nicknames and each player's sidebar choice live in `config/lumenstyled-data.json
 - Because chat goes out as system messages, players' own client-side block list and chat reports do not apply to it. If you need reports (`enforce-secure-profile`), turn `chat.enabled` off. A mute or filter mod keeps working: our re-send runs after the other mods' checks.
 - Nicknames must differ from every saved nickname, online and operator names, the whitelist and the server's `usercache.json` (spaces, case and lookalike forms ignored). A nickname replaces the whole name, so a team prefix or suffix is not shown for that player.
 - Bots hidden by LumenBotVanish stay hidden: this mod only sends display-name updates, which never change who is listed. `{online}` still counts them.
-- A broken `lumenstyled.json` is copied to `lumenstyled.json.broken` and never overwritten; `/lumenstyled reload` keeps the old settings if the file is invalid.
-- `/lumennick` is registered at startup; `nick.enabled` changes the command only after a restart (nicknames themselves switch on reload).
+- A broken `lumenstyled.json` is copied to `lumenstyled.json.broken` and never overwritten; `/lumen style reload` keeps the old settings if the file is invalid.
+- `/lumen nick` is registered at startup; `nick.enabled` changes the command only after a restart (nicknames themselves switch on reload).
 
 ## Build
 `./gradlew build`. Headless test with a real tick loop: `./gradlew runServerTest`.

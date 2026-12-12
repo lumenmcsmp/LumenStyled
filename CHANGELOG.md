@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0
+- Commands: everything the mod offers now hangs from the single `/lumen` root (see the table in LumenMC `docs/COMANDOS.md`). The old `/lumen*` roots are gone, with no aliases.
+
 ## 0.3.0
 - `/lumennick` and `/lumensidebar` now open a chest menu (works without any client mod): change or remove your nickname, switch the sidebar. `/lumennick show` prints the nickname and `/lumensidebar toggle` switches the sidebar as the bare commands did before.
 
