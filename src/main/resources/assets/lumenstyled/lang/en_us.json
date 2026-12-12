@@ -22,5 +22,15 @@
   "placeholder.daytime.night": "Night",
   "placeholder.weather.clear": "Clear",
   "placeholder.weather.rain": "Rain",
-  "placeholder.weather.thunder": "Storm"
+  "placeholder.weather.thunder": "Storm",
+  "lumenstyled.menu.title": "Nickname and sidebar",
+  "lumenstyled.menu.nick": "Your nickname",
+  "lumenstyled.menu.nick_none": "You have no nickname",
+  "lumenstyled.menu.nick_current": "Now: %s",
+  "lumenstyled.menu.nick_hint": "Click to change it",
+  "lumenstyled.menu.nick_prompt": "[Click here and type your new nickname]",
+  "lumenstyled.menu.nick_reset": "Remove the nickname",
+  "lumenstyled.menu.sidebar_on": "Sidebar: ON",
+  "lumenstyled.menu.sidebar_off": "Sidebar: OFF",
+  "lumenstyled.menu.sidebar_hint": "Click to switch it"
 }

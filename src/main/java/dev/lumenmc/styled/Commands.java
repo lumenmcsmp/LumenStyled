@@ -41,7 +41,8 @@ public final class Commands {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(net.minecraft.commands.Commands.literal("lumennick")
                 .requires(s -> Config.get().nick.enabled && hasLevel(s, Config.get().nick.permissionLevel))
-                .executes(ctx -> showNick(ctx.getSource()))
+                .executes(ctx -> StyledMenu.open(ctx.getSource().getPlayerOrException()))
+                .then(net.minecraft.commands.Commands.literal("show").executes(ctx -> showNick(ctx.getSource())))
                 .then(net.minecraft.commands.Commands.literal("reset").executes(ctx -> {
                     CommandSourceStack src = ctx.getSource();
                     ServerPlayer p = src.getPlayerOrException();
@@ -57,10 +58,11 @@ public final class Commands {
 
         d.register(net.minecraft.commands.Commands.literal("lumensidebar")
                 .requires(s -> Config.get().sidebar.enabled)
-                .executes(ctx -> {
+                .executes(ctx -> StyledMenu.open(ctx.getSource().getPlayerOrException()))
+                .then(net.minecraft.commands.Commands.literal("toggle").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     return setSidebar(ctx.getSource(), p, !Sidebar.wanted(p));
-                })
+                }))
                 .then(net.minecraft.commands.Commands.literal("on").executes(ctx -> setSidebar(ctx.getSource(), ctx.getSource().getPlayerOrException(), true)))
                 .then(net.minecraft.commands.Commands.literal("off").executes(ctx -> setSidebar(ctx.getSource(), ctx.getSource().getPlayerOrException(), false))));
 
@@ -105,7 +107,7 @@ public final class Commands {
         return 1;
     }
 
-    private static int setSidebar(CommandSourceStack src, ServerPlayer p, boolean on) {
+    static int setSidebar(CommandSourceStack src, ServerPlayer p, boolean on) {
         Data.get().setSidebar(p.getUUID(), on);
         Sidebar.update(src.getServer(), p, Sidebar.sinkOf(p));
         ok(src, on ? "lumenstyled.sidebar.on" : "lumenstyled.sidebar.off");

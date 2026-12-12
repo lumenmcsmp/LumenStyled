@@ -22,5 +22,15 @@
   "placeholder.daytime.night": "Noche",
   "placeholder.weather.clear": "Despejado",
   "placeholder.weather.rain": "Lluvia",
-  "placeholder.weather.thunder": "Tormenta"
+  "placeholder.weather.thunder": "Tormenta",
+  "lumenstyled.menu.title": "Apodo y barra lateral",
+  "lumenstyled.menu.nick": "Tu apodo",
+  "lumenstyled.menu.nick_none": "No tenés apodo",
+  "lumenstyled.menu.nick_current": "Ahora: %s",
+  "lumenstyled.menu.nick_hint": "Click para cambiarlo",
+  "lumenstyled.menu.nick_prompt": "[Click acá y escribí tu apodo nuevo]",
+  "lumenstyled.menu.nick_reset": "Sacar el apodo",
+  "lumenstyled.menu.sidebar_on": "Barra lateral: ACTIVADA",
+  "lumenstyled.menu.sidebar_off": "Barra lateral: DESACTIVADA",
+  "lumenstyled.menu.sidebar_hint": "Click para cambiarla"
 }

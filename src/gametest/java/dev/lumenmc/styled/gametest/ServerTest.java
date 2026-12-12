@@ -6,6 +6,7 @@ import dev.lumenmc.styled.Config;
 import dev.lumenmc.styled.Data;
 import dev.lumenmc.styled.Nicks;
 import dev.lumenmc.styled.Sidebar;
+import dev.lumenmc.styled.StyledMenu;
 import dev.lumenmc.styled.Tab;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.FakePlayer;
@@ -146,6 +147,25 @@ public class ServerTest implements ModInitializer {
         sb.clear();
         Sidebar.update(server, b, sb::add);
         check(sb.isEmpty(), "B keeps its sidebar untouched");
+
+        // 3b) the chest menu: sidebar switch, nickname reset, nothing can be taken out
+        {
+            cfg.sidebar.enabled = true;
+            check(Nicks.set(server, a, "Menu", true).ok(), "menu: nickname set");
+            StyledMenu m = StyledMenu.create(1, a.getInventory(), a);
+            check(!m.getContainer().getItem(StyledMenu.NICK).isEmpty() && !m.getContainer().getItem(StyledMenu.RESET).isEmpty() && !m.getContainer().getItem(StyledMenu.SIDEBAR).isEmpty(), "menu: three buttons");
+            boolean wasOn = Sidebar.wanted(a);
+            m.clicked(StyledMenu.SIDEBAR, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, a);
+            check(Sidebar.wanted(a) != wasOn, "menu: the sidebar button switches it");
+            m.clicked(StyledMenu.SIDEBAR, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, a);
+            check(Sidebar.wanted(a) == wasOn, "menu: and back");
+            m.clicked(StyledMenu.RESET, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, a);
+            check(Nicks.raw(a.getUUID()) == null, "menu: the reset button removes the nickname");
+            m.clicked(StyledMenu.NICK, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, a);
+            check(m.getCarried().isEmpty() && a.getInventory().isEmpty(), "menu: nothing can be taken out");
+            Data.get().setSidebar(a.getUUID(), false);
+            Nicks.set(server, a, "Al", true);
+        }
 
         // 4) tab header placeholders
         cfg.tab.header = "Hi {nick} {online}";

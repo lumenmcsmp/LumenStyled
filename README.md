@@ -18,10 +18,12 @@ Messages of the mod itself (command answers) are in English or Spanish depending
 ## Commands
 | Command | Who | What |
 |---|---|---|
-| `/lumennick` | `nick.permissionLevel` (default everybody) | Show your nickname |
+| `/lumennick` | `nick.permissionLevel` (default everybody) | Open the menu (change or remove your nickname, switch the sidebar) |
+| `/lumennick show` | same | Show your nickname |
 | `/lumennick <text>` | same | Set it (colors need `colorPermissionLevel`, default level 2) |
 | `/lumennick reset` | same | Remove it |
-| `/lumensidebar [on\|off]` | everybody | Toggle your sidebar |
+| `/lumensidebar` | everybody | Open the menu |
+| `/lumensidebar [toggle\|on\|off]` | everybody | Switch your sidebar |
 | `/lumenstyled reload` | level 2 | Re-read `config/lumenstyled.json` |
 | `/lumenstyled nick <player> <text\|reset>` | level 2 | Set or remove somebody's nickname (colors allowed) |
 

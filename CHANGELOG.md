@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- `/lumennick` and `/lumensidebar` now open a chest menu (works without any client mod): change or remove your nickname, switch the sidebar. `/lumennick show` prints the nickname and `/lumensidebar toggle` switches the sidebar as the bare commands did before.
+
 ## 0.2.0
 - New placeholders `{biome}`, `{clock}` (in-game time), `{daytime}` and `{weather}` for the sidebar, tab and chat. The default sidebar of a new config shows biome, in-game time and weather; an existing config keeps its own lines (add them to `sidebar.lines`).
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
